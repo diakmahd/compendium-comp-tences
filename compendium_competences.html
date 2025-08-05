@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compendium des Compétences</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f0f4f8, #e0eafc);
+      color: #333;
+    }
+
+    header {
+      background-color: #1f2937;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    .container {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .search-bar {
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .search-bar input {
+      width: 50%;
+      padding: 0.5rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 1.5rem;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      color: #1f2937;
+    }
+
+    .card p {
+      margin: 0.5rem 0;
+    }
+
+    .cv-link {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background-color: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    .cv-link:hover {
+      background-color: #1e40af;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Compendium des Compétences</h1>
+    <p>Explorez les talents de notre entreprise</p>
+  </header>
+  <div class="container">
+    <div class="search-bar">
+      <input type="text" placeholder="Rechercher un nom, une compétence, ou un outil..." onkeyup="filterCards(this.value)" />
+    </div>
+    <div class="grid" id="cardContainer">
+      <div class="card">
+        <h2>Alice KONE</h2>
+        <p><strong>Poste :</strong> Ingénieure DevOps</p>
+        <p><strong>Compétences :</strong> Automatisation, CI/CD, Cloud</p>
+        <p><strong>Outils :</strong> Azure, Terraform, Docker</p>
+        <a class="cv-link" href="#" target="_blank">Voir CV</a>
+      </div>
+      <div class="card">
+        <h2>Jean TOURE</h2>
+        <p><strong>Poste :</strong> Analyste Data</p>
+        <p><strong>Compétences :</strong> Analyse statistique, Reporting</p>
+        <p><strong>Outils :</strong> Power BI, Python, SQL</p>
+        <a class="cv-link" href="#" target="_blank">Voir CV</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    function filterCards(query) {
+      const cards = document.querySelectorAll('.card');
+      const lowerQuery = query.toLowerCase();
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(lowerQuery) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
